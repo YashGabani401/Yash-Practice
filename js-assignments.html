@@ -16,13 +16,14 @@
     <script>
                                                 //   ===== JavaScript Assignments =====
                             // 1. js-introduction
-        console.log('\n1. js-introduction');
+        console.log('\n                                     1. js-introduction');
         // 1.
         console.log('1. alert');
-        alert('Welcome to JavaScript Class');
+        console.log('UNCOMMENT THIS');
+        // alert('Welcome to JavaScript Class');
 
         // 2.
-        console.log('2. print name, age, city');
+        console.log('\n2. print name, age, city');
         let name = 'yash';
         let age = 21;
         let city = 'surat';
@@ -32,7 +33,7 @@
         console.log('city: ' + city);
 
                             // 2. variables-datatype
-        console.log('\n2. variables-datatype');
+        console.log('\n                                     2. variables-datatype');
         // 1, 2.
         console.log('1. declare 5 variables, 2. reassigning');
         let name1 = 'yash';
@@ -76,7 +77,7 @@
         console.log(student);
 
                             // 3. loops
-        console.log('\n3. loops');
+        console.log('\n                                     3. loops');
         // 1.
         console.log('1. print numbers from 1 to 10 using all three loops');
         console.log('\n1. for loop');
@@ -119,8 +120,8 @@
         console.log(sum);
 
         // 4.
-        // UNCOMMENT THIS
-        // console.log('\n4. do...while program to ask the user for a password until they enter the correct one.');
+        console.log('\n4. do...while program to ask the user for a password until they enter the correct one.');
+        console.log('UNCOMMENT THIS');
         // console.log('working');
         // const userPassword = 'admin123';
         // let inputPassword = null;
@@ -136,10 +137,21 @@
         }
 
                             // 4. JS-06-Function
+        console.log('\n                                     4. function');
+        // 1.
+        console.log('1. Write a function to calculate the square of a number.');
+        function calcSquare (square = 'invalid value') {
+            const msg = `${square ** 2}`;
+            return msg;
+        }
+        const storeSquare = calcSquare(5);
+        console.log(storeSquare);
+
         // 4.
         console.log('\n4. Create a function that greets the user with their name. If no name is provided, greet them as "Guest".');
-        function greetMsg (name = "Guest") {
+        function greetMsg (name = 'Guest') {
             if (typeof name !== 'string' || Number(name)) return 'error: invalid value';
+            
             const msg = `Hello, Good Morning, ${name}!`;
             return msg;
         }
