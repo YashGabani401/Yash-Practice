@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+            -webkit-text-stroke: 2px white;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            font-size: 90px;
+            background-image: url(./assets/images/images.png);
+            background-clip: text;
+            color: transparent;
+        }
+
+        p {
+            font-size: 70px;
+        }
+
+        .clock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding-top: 35vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <h1 id="greet">good morning</h1>
+        <p id="time">00:00:00</p>
+    </div>
+    
+    <script>
+        function showTIme() {
+            let currentTime = new Date();
+            let hour = String(currentTime.getHours()).padStart(2, '0');
+            let min = String(currentTime.getMinutes()).padStart(2, '0');
+            let sec = String(currentTime.getSeconds()).padStart(2, '0');
+            document.getElementById('time').innerText = `${hour}:${min}:${sec}`;
+        }
+        
+        setInterval(showTIme, 1000);
+    </script>
+</body>
+</html>
