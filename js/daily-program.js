@@ -269,3 +269,17 @@ function getEvenSquares(arr) {
     return console.log(squareRoot);
 }
 getEvenSquares(numbers);
+
+// 4.
+console.log('\n3. Student Marks Analyzer (reduce, Math.max, Math.min)');
+const marks = [78, 92, 85, 64, 96];
+
+function analyzeMarks(scores) {
+    let total = scores.reduce((a, b) => a + b);
+    let avg = total/scores.length;
+    let highest = Math.max(...scores);
+    let lowest = Math.min(...scores);
+    return console.log(`total: ${total}\naverage: ${avg.toFixed(2)}\nhighest: ${highest}\nlowest: ${lowest}`);
+}
+
+analyzeMarks(marks);
