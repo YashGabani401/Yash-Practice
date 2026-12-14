@@ -281,5 +281,21 @@ function analyzeMarks(scores) {
     let lowest = Math.min(...scores);
     return console.log(`total: ${total}\naverage: ${avg.toFixed(2)}\nhighest: ${highest}\nlowest: ${lowest}`);
 }
-
 analyzeMarks(marks);
+
+// 5.
+console.log('\n4. Product Search & Price Sort (find, findIndex, sort)');
+const product = [
+    {name: 'bottle', price: 100},
+    {name: 'book', price: 300},
+    {name: 'printer', price: 500},
+    {name: 'table', price: 700}
+]
+
+function productSort(productArr) {
+    let costing = productArr.find(i => i.price > 500);
+    let index = productArr.findIndex(i => i.name === 'book');
+    let sort = productArr.sort((a,b) => a.price - b.price)
+    return console.log('first product costing more than 500:'), console.log(costing), console.log(`\nindex of book product: ${index}`), console.log('\nsort product from lowest to highest price:'), console.log(sort);
+}
+productSort(product);
