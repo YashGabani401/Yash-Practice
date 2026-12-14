@@ -1,4 +1,5 @@
                                         // ===== daily program =====
+// day 1.
 console.log('day 1: 31/10/26');
 console.log('1. odd or even number');
 const oddEven = 1;
@@ -91,7 +92,7 @@ if (typeof num1 === 'number' && typeof num2 === 'number') {
     console.log('enter a valid number');
 }
 
-
+// day 2.
 console.log('\nday 2: 01/11/26');
 console.log('1. positive, negative or zero checker');
 const num = 1;
@@ -187,7 +188,7 @@ if (typeof password === 'string') {
     console.log('enter a valid string character');
 }
  
-
+// day 3.
 console.log('\nday 3: 02/11/26');
 console.log('1. number sequence & total sum');
 console.log('failed to do');
@@ -195,7 +196,7 @@ console.log('failed to do');
 //     console.log(i);
 // }
 
-
+// day 4.
 console.log('\nday 4: 03/11/26');
 console.log('1. forward counter (for loop)');
 for (let i = 1; i <= 50; i++) {
@@ -214,6 +215,7 @@ for (let i = 1; i <= 50; i++) {
 //     }
 // }
 
+// day 5.
 console.log('\nday 5: 08/12/26');
 // 1.
 console.log('1. Clean Username & Slug Generator');
@@ -224,3 +226,22 @@ function createSlug(title) {
 
 let resultCreateSlug = createSlug(' hello WORLD, this IS a CLEAN username GENERATOR');
 console.log(resultCreateSlug);
+
+// day 6.
+console.log('\nday 6: 14/12/26');
+// 1.
+console.log('1. create a function to count total vowels from the string');
+let vowels = 'aeiouAEIOU';
+let count = 0;
+
+function countVowels(str) {
+    for (let char of str) {
+        if (vowels.includes(char)) {
+            count++;
+        }
+    }
+    return count;
+}
+
+let vowelRes = countVowels('hello world');
+console.log('total vowels: ' + vowelRes);
