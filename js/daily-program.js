@@ -228,7 +228,7 @@ let resultCreateSlug = createSlug(' hello WORLD, this IS a CLEAN username GENERA
 console.log(resultCreateSlug);
 
 // day 6.
-console.log('\nday 6: 14/12/26');
+console.log('\nday 6: 14/12/26'); 
 // 1.
 console.log('1. create a function to count total vowels from the string');
 let vowels = 'aeiouAEIOU';
