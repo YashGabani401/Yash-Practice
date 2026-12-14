@@ -213,3 +213,14 @@ for (let i = 1; i <= 50; i++) {
 //         num3--;
 //     }
 // }
+
+console.log('\nday 5: 08/12/26');
+// 1.
+console.log('1. Clean Username & Slug Generator');
+function createSlug(title) {
+    const msg = title.trim().toLowerCase().replaceAll(' ', '-');
+    return msg;
+}
+
+let resultCreateSlug = createSlug(' hello WORLD, this IS a CLEAN username GENERATOR');
+console.log(resultCreateSlug);
