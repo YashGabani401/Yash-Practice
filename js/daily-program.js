@@ -245,3 +245,17 @@ function countVowels(str) {
 
 let vowelRes = countVowels('hello world');
 console.log('total vowels: ' + vowelRes);
+
+// 2.
+console.log('\n1. Array Cart Manager (push, pop, unshift, shift, includes)');
+const cart = ["Shoes", "Watch", "Cap"];
+
+function updateCart(cartArr, priorityItem, regularItem) {
+    cartArr.shift();
+    cartArr.unshift(priorityItem);
+    cartArr.pop();
+    cartArr.push(regularItem);
+    return console.log('Watch includes?: ' + cartArr.includes('Watch')), console.log(cartArr);
+}
+
+updateCart(cart, 'Cap', 'Shoes');
