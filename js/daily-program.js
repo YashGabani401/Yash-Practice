@@ -257,5 +257,15 @@ function updateCart(cartArr, priorityItem, regularItem) {
     cartArr.push(regularItem);
     return console.log('Watch includes?: ' + cartArr.includes('Watch')), console.log(cartArr);
 }
-
 updateCart(cart, 'Cap', 'Shoes');
+
+// 3.
+console.log('\n2. Even Number Square Pipeline (filter, map)');
+const numbers = [3, 8, 12, 5, 20, 7, 14];
+
+function getEvenSquares(arr) {
+    const even = arr.filter(i => i % 2 === 0);
+    const squareRoot = even.map(i => i ** 2);
+    return console.log(squareRoot);
+}
+getEvenSquares(numbers);
