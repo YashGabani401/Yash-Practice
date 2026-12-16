@@ -468,3 +468,49 @@ function inspectCar(obj, prop) {
     return console.log(`Keys: ${keys}\nValues: ${values}\nKey-Value Pair: ${entries}\nProp Exist: ${propCheck}`);
 }
 inspectCar(car, 'brand');
+
+// 8.
+console.log('\n8. String Analyzer');
+function stringAnalyzer(str) {
+    // count vowels
+    let count = str.length;
+    let vowels = 'aeiouAEIOU';
+    let vowelsCount = 0;
+
+    for (let char of str) {
+        if (vowels.includes(char)) {
+            vowelsCount++;
+        }
+    }
+
+    // reverse string
+    let reversedStr = '';
+
+    for (let i = str.length-1; i >= 0; i--) {
+        let char = str[i];
+        reversedStr += char;
+    }
+
+    // palindrome
+    let isPalindrome = 'false';
+
+    if (str === reversedStr) {
+        isPalindrome = 'true';
+    }
+
+    // count words
+    let totalWordsCount = {};
+    let arrayStr = str.split(' ');
+
+    for (let word of arrayStr) {
+        if (totalWordsCount[word]) {
+            totalWordsCount[word] += 1;
+        } else {
+            totalWordsCount[word] = 1;
+        }
+    }
+    const msg = console.log(`Total Characters: ${count}\nVowels Count: ${vowelsCount}\nReversed: ${reversedStr}\nPalindrome: ${isPalindrome}\nTotal Words Count:`);
+    const msg2 = console.log(totalWordsCount);
+    return msg, msg2;
+}
+stringAnalyzer('hello world', 'bye world');
