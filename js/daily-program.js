@@ -529,3 +529,21 @@ function formatDate(year, monthIndex, day) {
     return console.log(`${todayDayName} - ${currentDate}/${currentMonth}/${currentYear}`);
 }
 formatDate();
+
+// 10.
+console.log('\n10. Save & Load Favorite Profile (localStorage, JSON.stringify, JSON.parse, setTimeout)');
+const userObj = { name: "Dhruvin", city: "Surat", topic: "Objects" };
+
+function saveProfile(userObj) {
+    let savedProfile = localStorage.setItem('_userObj', JSON.stringify(userObj));
+    setTimeout(() => {
+        console.log('profile saved');
+    }, 1500);
+}
+
+function loadProfile() {
+    let loadProfile = JSON.parse(localStorage.getItem('_userObj'));
+    return loadProfile;
+}
+saveProfile(userObj);
+loadProfile();
