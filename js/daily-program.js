@@ -413,3 +413,20 @@ console.log('\ntotal employees: \n' + totalEmployees.length);
 let highestSalaryEmp = employees.sort((a,b) => b.salary - a.salary);
 console.log('\nEmployee With The Highest Salary:');
 console.log(highestSalaryEmp[0]);
+
+// 4.
+console.log('\n4. Word Frequency Counter (split, toLowerCase, trim, Object keys)');
+let wordCounts = {};
+
+function countWords(sentence) {
+    const finalSentence = sentence.trim().toLowerCase().split(' ');
+    for (let word of finalSentence) {
+        if (wordCounts[word]) {
+            wordCounts[word] += 1;
+        } else {
+            wordCounts[word] = 1;
+        }
+    }
+    return console.log(wordCounts);
+}
+countWords('this is a word counter program');
