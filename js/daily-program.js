@@ -442,3 +442,15 @@ Object.seal(profile);
 
 profile.name = 'yash';
 console.log(profile);
+
+// 6.
+console.log('\n6. Manual Array Reverser (for loop, length, push)');
+function reverseArray(arr) {
+    let reversedArr = '';
+    for (let i = arr.length-1; i >= 0; i--) {
+        let char = arr[i];
+        reversedArr += char;
+    }
+    console.log(reversedArr)
+}
+reverseArray('bye world');
