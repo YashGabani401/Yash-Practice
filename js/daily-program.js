@@ -430,3 +430,15 @@ function countWords(sentence) {
     return console.log(wordCounts);
 }
 countWords('this is a word counter program');
+
+// 5.
+console.log('\n5. Object Merge & Destructure (... spread, Object.seal, destructuring)');
+let user = { name: "Dhruvin", city: "Surat" };
+let role = { title: "Learner", level: "JS" };
+
+const profile = Object.assign({}, user, role);
+const {name, title} = profile;
+Object.seal(profile);
+
+profile.name = 'yash';
+console.log(profile);
