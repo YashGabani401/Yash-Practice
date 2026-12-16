@@ -454,3 +454,17 @@ function reverseArray(arr) {
     console.log(reversedArr)
 }
 reverseArray('bye world');
+
+// 7.
+console.log('\n4. Object Inspector & Property Check (in operator, Object.keys, Object.values, Object.entries)');
+const car = { brand: "Honda", model: "City", year: 2022 };
+
+function inspectCar(obj, prop) {
+    let keys = Object.keys(obj);
+    let values = Object.values(obj);
+    let entries = Object.entries(obj);
+    let propCheck = prop in obj;
+
+    return console.log(`Keys: ${keys}\nValues: ${values}\nKey-Value Pair: ${entries}\nProp Exist: ${propCheck}`);
+}
+inspectCar(car, 'brand');
