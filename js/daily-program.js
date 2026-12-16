@@ -359,4 +359,57 @@ function numberAnalyzer(number) {
     const msg = console.log(`number is: ${evenOddRes}\nTable: ${multiplicationTable}\nSum: ${sum}\nPrime: ${primeNum}`);
     return msg;
 }
-numberAnalyzer(4);
+numberAnalyzer(2);
+
+// 3.
+console.log('\n3. Employee Management System');
+let employees = [
+    {
+        name: "Aman",
+        age: 25,
+        salary: 30000,
+        department: "IT"
+    },
+    {
+        name: "Priya",
+        age: 28,
+        salary: 45000,
+        department: "HR"
+    },
+    {
+        name: "Rahul",
+        age: 23,
+        salary: 25000,
+        department: "IT"
+    }
+];
+
+// employee details
+console.log('Employee Details:');
+for (let arrVal of employees) {
+    if (typeof arrVal === 'object' && !Array.isArray(arrVal)) {
+        for (let objVal in arrVal) {
+            console.log(arrVal[objVal]);
+        }
+    } else {
+        console.log(arrVal);
+    }
+}
+
+// first employee with salary > 30000
+console.log('\nFirst Employee With Salary > 30000:')
+let firstEmployeeSalaryLg = employees.find(i => i.salary > 30000);
+console.log(firstEmployeeSalaryLg);
+
+// total salary
+let totalSalary = employees.reduce((a, b) => a + b.salary, 0);
+console.log('\ntotal salary of all employees: \n' + totalSalary);
+
+// count employees
+let totalEmployees = employees.map(i => i.name);
+console.log('\ntotal employees: \n' + totalEmployees.length);
+
+// highest salary
+let highestSalaryEmp = employees.sort((a,b) => b.salary - a.salary);
+console.log('\nEmployee With The Highest Salary:');
+console.log(highestSalaryEmp[0]);
