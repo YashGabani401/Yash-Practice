@@ -299,3 +299,22 @@ function productSort(productArr) {
     return console.log('first product costing more than 500:'), console.log(costing), console.log(`\nindex of book product: ${index}`), console.log('\nsort product from lowest to highest price:'), console.log(sort);
 }
 productSort(product);
+
+// day 7.
+console.log('\nday 7: 16/12/26'); 
+console.log('\n1. student result management');
+function studentResManagement(name, mark1, mark2, mark3) {
+    let totalMarks = mark1 + mark2 + mark3;
+    let average = totalMarks/3;
+    let result = null;
+
+    if (average < 35) {
+        result = 'passed';
+    } else {
+        result = 'failed';
+    }
+
+    const msg = console.log(`Name: ${name}\nTotal: ${totalMarks}\nAverage: ${average}\nResult: ${result}`);
+    return msg;
+}
+studentResManagement('yash', 50, 70, 90);
