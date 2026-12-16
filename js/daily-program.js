@@ -514,3 +514,18 @@ function stringAnalyzer(str) {
     return msg, msg2;
 }
 stringAnalyzer('hello world', 'bye world');
+
+// 9.
+console.log('\n5. Formatted Date & Day Name (Date, .getDay(), .padStart(), Array)');
+function formatDate(year, monthIndex, day) {
+    let date = new Date();
+    let currentDate = String(date.getDate()).padStart(2, '0');
+    let currentMonth = String(date.getMonth() + 1).padStart(2, '0');
+    let currentYear = String(date.getFullYear()).padStart(4, '0');
+    
+    let currentDay = date.getDay();
+    let days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    let todayDayName = days[currentDay];
+    return console.log(`${todayDayName} - ${currentDate}/${currentMonth}/${currentYear}`);
+}
+formatDate();
