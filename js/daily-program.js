@@ -301,20 +301,62 @@ function productSort(productArr) {
 productSort(product);
 
 // day 7.
-console.log('\nday 7: 16/12/26'); 
+console.log('\nday 7: 16/12/26');
+// 1.
 console.log('\n1. student result management');
 function studentResManagement(name, mark1, mark2, mark3) {
+    const marks = [mark1, mark2, mark3];
     let totalMarks = mark1 + mark2 + mark3;
-    let average = totalMarks/3;
+    let average = totalMarks/marks.length;
     let result = null;
 
     if (average < 35) {
-        result = 'passed';
-    } else {
         result = 'failed';
+    } else {
+        result = 'passed';
     }
 
     const msg = console.log(`Name: ${name}\nTotal: ${totalMarks}\nAverage: ${average}\nResult: ${result}`);
     return msg;
 }
 studentResManagement('yash', 50, 70, 90);
+
+// 2.
+console.log('\n2. Number Analyzer');
+function numberAnalyzer(number) {
+    let evenOddRes = null;
+    let multiplicationTable = [];
+    let sum = 0;
+    let primeNum = 'true';
+
+    // even or odd
+    if (number % 2 === 0) {
+        evenOddRes = 'even';
+    } else {
+        evenOddRes = 'odd';
+    }
+
+    // table
+    for (let i = 1; i <= 10; i++) {
+        multiplicationTable.push(`\n${number} * ${i} = ${number * i}`);
+    }
+
+    // sum
+    for (let i = 1; i <= number; i++) {
+        sum += i;
+    }
+
+    // prime
+    if (number <= 1) {
+        primeNum = 'false';
+    }
+    for (let i = 2; i <= Math.sqrt(number); i++) {
+        if (number % i === 0) {
+            primeNum = 'false';
+        }
+    }
+
+    const msg = console.log(`number is: ${evenOddRes}\nTable: ${multiplicationTable}\nSum: ${sum}\nPrime: ${primeNum}`);
+    return msg;
+}
+numberAnalyzer(4);
