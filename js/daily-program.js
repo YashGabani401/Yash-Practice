@@ -578,3 +578,73 @@ function evaluateStudent(name, score) {
     console.log(`result: ${result}`);
 }
 evaluateStudent('yash', 71);
+
+// 2.
+console.log('\n2. Even Number Filter & Sum (filter, reduce, Function Expression)');
+const filterNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const sumEvenNumbers = function(nums) {
+    let evenNum = nums.filter(i => i % 2 === 0);
+    let sum = evenNum.reduce((a,b) => a + b);
+
+    const msg = console.log(`even numbers: ${evenNum}\nsum: ${sum}`);
+    return msg;
+}
+sumEvenNumbers(filterNumbers);
+
+// 3.
+console.log('\n3. Nested Object & Method Helper (Objects, Nested Properties, Object Method)');
+const laptop = {
+    brand: 'lenovo',
+    ramGB: '8 GB',
+    specs: {
+        processor: 'Intel Core/Core Ultra',
+        storage: '256 GB'
+    },
+    summary: function() {
+        const msg = console.log(`brand: ${this.brand}\nprocessor: ${this.specs.processor}\nstorage: ${this.specs.storage}`);
+        return msg;
+    }
+}
+laptop.summary();
+
+// 4.
+console.log('\n4. Repeating Interval Counter (setInterval, clearInterval, if condition)');
+function startTickCounter(maxTicks) {
+    let tick = maxTicks;
+    let tickTickTimer = setInterval(() => {
+        console.log(`Tick ${tick}`);
+        tick--;
+        if (tick <= 0) {
+            clearInterval(tickTickTimer);
+        }
+    }, 1000);
+}
+console.log('UNCOMMENT');
+// startTickCounter(10);
+
+// 5.
+console.log('\n5. Days Between Two Dates (Date, Subtraction in Milliseconds, Math.abs, Math.floor)');
+let date = new Date();
+
+let currentDay = String(date.getDate()).padStart(2, '0');
+let currentMonth = String(date.getMonth() + 1).padStart(2, '0');
+let currentYear = String(date.getFullYear()).padStart(4, '0');
+
+let todayDate = (`${currentDay}/${currentMonth}/${currentYear}`);
+let otherDate = '16/12/2026'.padStart(2, '0');
+
+function daysBetween(d1, d2) {
+    let firstDay = todayDate.slice(0 , 2);
+    let firstMonth = todayDate.slice(3, 5);
+    let firstYear = todayDate.slice(6 , todayDate.length);
+
+    let lastDay = otherDate.slice(0 , 2);
+    let lastMonth = otherDate.slice(3, 5);
+    let lastYear = otherDate.slice(6 , otherDate.length);
+
+    let dayDifference = firstDay - lastDay;
+    let monthDifference = firstMonth - lastMonth;
+    let yearDifference = firstYear - lastYear;
+    return console.log(`difference in:\nday: ${dayDifference}\nmonth: ${monthDifference}\nyear: ${yearDifference}`);
+}
+daysBetween(todayDate, otherDate);
