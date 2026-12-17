@@ -545,5 +545,36 @@ function loadProfile() {
     let loadProfile = JSON.parse(localStorage.getItem('_userObj'));
     return loadProfile;
 }
-saveProfile(userObj);
-loadProfile();
+console.log('UNCOMMENT & TEST IN BROWSER CONSOLE');
+// saveProfile(userObj);
+// loadProfile();
+
+// day 8.
+console.log('\nday 8: 17/12/26');
+// 1.
+console.log('1. Grade & Pass/Fail Evaluator (if...else if...else, Comparison & Logical Operators, Function)');
+function evaluateStudent(name, score) {
+    let result = null;
+
+    if (score < 0 || score > 100) {
+        console.log('invalid score');
+    } else if (score >= 90) {
+        console.log(`name: ${name}\ngrade: a`);
+    } else if (score >= 80 && score <= 89) {
+        console.log(`name: ${name}\ngrade: b`)
+    } else if (score >= 70 && score <= 79) {
+        console.log(`name: ${name}\ngrade: c`)
+    } else if (score >= 60 && score <= 69) {
+        console.log(`name: ${name}\ngrade: d`)
+    } if (score < 60) {
+        console.log(`name: ${name}\ngrade: f`)
+    }
+
+    if (score >= 60) {
+        result = 'passed';
+    } else {
+        result = 'failed';
+    }
+    console.log(`result: ${result}`);
+}
+evaluateStudent('yash', 71);
