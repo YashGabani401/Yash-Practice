@@ -566,7 +566,7 @@ function evaluateStudent(name, score) {
         console.log(`name: ${name}\ngrade: c`)
     } else if (score >= 60 && score <= 69) {
         console.log(`name: ${name}\ngrade: d`)
-    } if (score < 60) {
+    } else {
         console.log(`name: ${name}\ngrade: f`)
     }
 
@@ -645,6 +645,8 @@ function daysBetween(d1, d2) {
     let dayDifference = firstDay - lastDay;
     let monthDifference = firstMonth - lastMonth;
     let yearDifference = firstYear - lastYear;
-    return console.log(`difference in:\nday: ${dayDifference}\nmonth: ${monthDifference}\nyear: ${yearDifference}`);
+
+    const differenceMsg = console.log(`difference in:\nday: ${dayDifference}\nmonth: ${monthDifference}\nyear: ${yearDifference}`);
+    return differenceMsg;
 }
 daysBetween(todayDate, otherDate);
