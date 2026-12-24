@@ -40,11 +40,11 @@
                             <th>Name</th>
                             <th>Email</th>
                             <th>Password</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
     
-                    <tbody class="table-group-divider" id="tableBody">
-                    </tbody>
+                    <tbody class="table-group-divider" id="tableBody"></tbody>
                 </table>
             </div>
         </div>
@@ -55,7 +55,7 @@
         let userFormEle = document.getElementById('userForm');
         let tableBodyEle = document.getElementById('tableBody');
 
-        const userStorage = JSON.parse(localStorage.getItem('_userStorage')) || [];
+        let userStorage = JSON.parse(localStorage.getItem('_userStorage')) || [];
         showUserData(userStorage);
         
         // ===== manage user form =====
@@ -90,10 +90,19 @@
                     <td>${user.name}</td>
                     <td>${user.email}</td>
                     <td>${user.password}</td>
+                    <td><button class="btn btn-primary rounded-pill" onclick="deleteUser('${user.id}')">Delete</button></td>
                 </tr>`
             });
 
             tableBodyEle.innerHTML = html;
+        }
+
+        function deleteUser(id) {
+            let userIndex = userStorage.findIndex(i => i.id == id);
+            
+            userStorage.splice(userIndex, 1);
+            localStorage.setItem('_userStorage', JSON.stringify(userStorage));
+            showUserData(userStorage);
         }
 
         window.addEventListener('load', function() {
