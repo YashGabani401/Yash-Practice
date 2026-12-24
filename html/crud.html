@@ -9,45 +9,59 @@
     <link rel="stylesheet" href="./assets/plugins/bootstrap/css/bootstrap.min.css">
 </head>
 <body>
+    <!-- ===== title ===== -->
+    <h1 class="text-center py-3">CRUD Practice</h1>
+
     <!-- ===== crud system section ===== -->
-    <section class="my-3">
+    <section>
         <div class="container">
-            <!-- ===== title ===== -->
-            <h1 class="text-center">CRUD Practice</h1>
+            <div class="d-flex gap-5 justify-content-center">
+                <div class="col-4 card shadow-sm card-body">
+                    <!-- ===== user form ===== -->
+                    <form id="userForm">
+                                            <!-- ===== inputs ===== -->
+                        <!-- ===== hidden ===== -->
+                        <input type="text" name="editId" id="editId" hidden>
 
-            <!-- ===== user form ===== -->
-            <form id="userForm" class="row col-3">
-                                    <!-- ===== inputs ===== -->
-                <!-- ===== hidden ===== -->
-                <input type="text" name="editId" id="editId" hidden>
-                <label for="name" class="form-label">Name</label>
-                <input type="text" name="name" id="name" class="form-control" required>
-                
-                <label for="email" class="form-label">Email</label>
-                <input type="email" name="email" id="email" class="form-control" required>
-    
-                <label for="password" class="form-label">Password</label>
-                <input type="password" name="password" id="password" class="form-control" required>
-    
-                <!-- ===== submit btn ===== -->
-                <button class="btn btn-primary rounded-pill my-2" type="submit">Submit</button>
-            </form>
+                        <!-- ===== main inputs ===== -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" name="name" id="name" class="form-control" required>
+                        </div>
 
-            <!-- ===== data records table ===== -->
-            <div class="table-responsive border rounded-3 my-3">
-                <table class="table table-striped table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Id</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Password</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" name="email" id="email" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" name="password" id="password" class="form-control" required>
+                        </div>
+            
+                        <!-- ===== submit btn ===== -->
+                        <button class="btn btn-primary rounded-pill w-100" type="submit">Submit</button>
+                    </form>
+                </div>
     
-                    <tbody class="table-group-divider" id="tableBody"></tbody>
-                </table>
+                <div class="col-8">
+                    <!-- ===== data records table ===== -->
+                    <div class="table-responsive border rounded-3">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Password</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+            
+                            <tbody class="table-group-divider" id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -118,6 +132,7 @@
             userStorage.splice(userIndex, 1);
             localStorage.setItem('_userStorage', JSON.stringify(userStorage));
             showUserData(userStorage);
+            userFormEle.reset();
         }
 
         // ==== update user data =====
