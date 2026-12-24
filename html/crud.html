@@ -108,6 +108,14 @@
 
         // ===== show user data =====
         function showUserData(userStorage) {
+            if (userStorage.length === 0) {
+                tableBodyEle.innerHTML = 
+                    `<tr>
+                        <td colspan='5' class='text-center text-white-50 py-3 text-capitalize'>no records found</td>
+                    </tr>`
+                return;
+            }
+
             let html = '';
 
             userStorage.forEach(user => {
