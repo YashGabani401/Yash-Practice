@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Practice</title>
+
+    <!-- ===== bootstrap ===== -->
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/css/bootstrap.min.css">
+</head>
+<body>
+    <!-- ===== crud system section ===== -->
+    <section class="my-3">
+        <div class="container">
+            <!-- ===== title ===== -->
+            <h1 class="text-center">CRUD Practice</h1>
+
+            <!-- ===== user form ===== -->
+            <form id="userForm" class="row col-3">
+                <!-- ===== inputs ===== -->
+                <label for="name" class="form-label">Name</label>
+                <input type="text" name="name" id="name" class="form-control" required>
+                
+                <label for="email" class="form-label">Email</label>
+                <input type="email" name="email" id="email" class="form-control" required>
+    
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" id="password" class="form-control" required>
+    
+                <!-- ===== submit btn ===== -->
+                <button class="btn btn-primary rounded-pill my-2" type="submit">Submit</button>
+            </form>
+
+            <!-- ===== data records table ===== -->
+            <div class="table-responsive border rounded-3 my-3">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Password</th>
+                        </tr>
+                    </thead>
+    
+                    <tbody class="table-group-divider" id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ===== handeling ele =====
+        let userFormEle = document.getElementById('userForm');
+        let tableBodyEle = document.getElementById('tableBody');
+
+        const userStorage = JSON.parse(localStorage.getItem('_userStorage')) || [];
+        showUserData(userStorage);
+        
+        // ===== manage user form =====
+        function manageUserForm(e, userFormEle) {
+            e.preventDefault();
+
+            // ===== store form data =====
+            let data = Object.fromEntries(new FormData(userFormEle).entries());
+
+            const payload = {
+                ...data,
+                id: crypto.randomUUID(),
+                createdAt: new Date().toLocaleString(),
+                updatedAt: new Date().toLocaleString()
+            }
+
+            userStorage.push(payload);
+            localStorage.setItem('_userStorage', JSON.stringify(userStorage));
+            
+            userFormEle.reset();
+
+            // ===== data shower =====
+            showUserData(userStorage);
+        }
+
+        function showUserData(userStorage) {
+            let html = '';
+
+            userStorage.forEach(user => {
+                html += `<tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.password}</td>
+                </tr>`
+            });
+
+            tableBodyEle.innerHTML = html;
+        }
+
+        window.addEventListener('load', function() {
+            userFormEle.addEventListener('submit', (e) => manageUserForm(e, userFormEle));
+        });
+    </script>
+</body>
+</html>
