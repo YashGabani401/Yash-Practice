@@ -715,3 +715,19 @@ function parseLog(rawLine) {
     return {clean, hasError, errorIndex};
 }
 console.log(parseLog(' hello  world  bye__ world__  '));
+
+// 4.
+console.log('\n4. Bounded Poller with Stop Guard (setInterval, clearInterval, if/else)');
+function runPoller(label, limit) {
+    let attempt = 0;
+    
+    let loop = setInterval(() => {
+        attempt++;
+        console.log(label, attempt);
+        if (attempt === limit) {
+            clearInterval(loop);
+        }
+    }, 500);
+
+}
+console.log(runPoller('hello', 5));
