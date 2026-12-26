@@ -724,10 +724,10 @@ function runPoller(label, limit) {
     let loop = setInterval(() => {
         attempt++;
         console.log(label, attempt);
-        if (attempt === limit) {
+        if (attempt >= limit) {
             clearInterval(loop);
         }
     }, 500);
 
 }
-console.log(runPoller('hello', 5));
+runPoller('hello', 5);
