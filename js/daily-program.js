@@ -692,3 +692,26 @@ function auditConfig(cfg, requiredKey) {
     return console.log({isExist, retrieTypeNumber});
 }
 auditConfig(config, 'port');
+
+// 3.
+console.log('\n3. Log Line Parser & Cleaner (trim, toLowerCase, replaceAll, includes, indexOf)');
+function parseLog(rawLine) {
+    let raw = rawLine.trim().toLowerCase().replaceAll('_', ' ');
+    let hasError = raw.includes('error');
+    let errorIndex = raw.indexOf('error');
+
+    let clean = '';
+
+    for (let i = 0; i < raw.length; i++) {
+        let char = raw[i];
+        let prevIsSpace = clean.length > 0 && clean[clean.length - 1] === ' ';
+        if (!(char === ' ' && prevIsSpace)) {
+            clean += char;
+        }
+    }
+
+    clean = clean.trim();
+
+    return {clean, hasError, errorIndex};
+}
+console.log(parseLog(' hello  world  bye__ world__  '));
