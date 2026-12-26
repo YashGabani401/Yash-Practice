@@ -650,3 +650,45 @@ function daysBetween(d1, d2) {
     return differenceMsg;
 }
 daysBetween(todayDate, otherDate);
+
+// day 9.
+console.log('\nday 9: 26/12/26');
+// 1.
+console.log('1. Stock Valuation Report (filter, reduce, typeof)');
+const stock = [
+    { item: "Milk", price: 60, qty: 12 },
+    { item: "Curd", price: 45, qty: 0 },
+    { item: "Paneer", price: 120, qty: 5 }
+]
+
+function getStockValue(list = []) {
+    if (!Array.isArray(list)) return 0;
+
+    let qty0 = list.filter(i => i.qty > 0);
+    let totalQty = qty0.reduce((total, item) => total + (item.price * item.qty) ,0);
+    return console.log('total inventory value: ' + totalQty);
+}
+getStockValue(stock);
+
+// 2.
+console.log('\n2. Config Validator & Key Audit (in, Object.keys, Object.values, for...of)');
+const config = {
+    host: "localhost",
+    port: 3000,
+    retries: 3
+};
+
+function auditConfig(cfg, requiredKey) {
+    let isExist = requiredKey in cfg;
+    let retrieTypeNumber = typeof cfg.retries === 'number';
+
+    console.log('keys: ' + Object.keys(cfg));
+    console.log('values: ' + Object.values(cfg));
+
+    for (let key of Object.keys(cfg)) {
+        console.log(key, cfg[key]);
+    }
+    
+    return console.log({isExist, retrieTypeNumber});
+}
+auditConfig(config, 'port');
