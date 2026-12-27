@@ -796,4 +796,20 @@ function scheduleNotice(message, delayMs) {
         console.log(message);
     }, delayMs);
 }
-scheduleNotice('hello', 1500);
+console.log('UNCOMMENT');
+// scheduleNotice('hello', 1500);
+
+// 5.
+console.log('\n5. Local Clock Stamp (Date, getHours, getMinutes, padStart)');
+function formatClock(timestampMs = Date.now()) {
+    if (typeof timestampMs !== 'number' || !Number.isFinite(timestampMs)) return '00:00';
+
+    let date = new Date(timestampMs)
+    if (!Number.isFinite(date.getTime())) return '00:00';
+
+    let hours = String(date.getHours() % 12 || 12).padStart(2, '0');
+    let minutes = String(date.getMinutes()).padStart(2, '0');
+
+    return `${hours}:${minutes}`;
+}
+console.log(formatClock());
