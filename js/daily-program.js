@@ -730,11 +730,12 @@ function runPoller(label, limit) {
     }, 500);
 
 }
-// UNCOMMENT
+console.log('UNCOMMENT');
 // runPoller('hello', 5);
 
 // day 10.
 console.log('\nday 10: 27/12/26');
+// 1.
 console.log('1. Order Discount Calculator (if/else, Logical Operators, typeof)');
 function calcFinalTotal(amount, isMember) {
     if (typeof amount !== 'number' || amount < 1) return 'invalid input';
@@ -751,3 +752,23 @@ function calcFinalTotal(amount, isMember) {
     }
 }
 calcFinalTotal(270, true);
+
+// 2.
+console.log('\n2. Word Frequency Counter (split, toLowerCase, Objects, for...of)');
+function countWords(sentence) {
+    if (typeof sentence !== 'string') return 'invalid sentence';
+
+    let clear = sentence.trim().toLowerCase().split(' ');
+    const count = {};
+
+    for (let word of clear) {
+        if (count[word]) {
+            count[word] += 1;
+        } else {
+            count[word] = 1;
+        }
+    }
+
+    return count;
+}
+console.log(countWords('hello world world hello hello world hello world world'));
