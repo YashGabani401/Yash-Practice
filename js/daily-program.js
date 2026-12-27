@@ -786,3 +786,14 @@ function normalizePrices(list) {
     return tax10;
 }
 console.log(normalizePrices(rawPrices));
+
+// 4.
+console.log('\n4. One-Shot Timeout Guard (setTimeout, typeof, Math.max)');
+function scheduleNotice(message, delayMs) {
+    if (typeof message !== 'string' || typeof delayMs !== 'number') return 'invalid message';
+
+    setTimeout(() => {
+        console.log(message);
+    }, delayMs);
+}
+scheduleNotice('hello', 1500);
