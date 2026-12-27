@@ -730,4 +730,24 @@ function runPoller(label, limit) {
     }, 500);
 
 }
-runPoller('hello', 5);
+// UNCOMMENT
+// runPoller('hello', 5);
+
+// day 10.
+console.log('\nday 10: 27/12/26');
+console.log('1. Order Discount Calculator (if/else, Logical Operators, typeof)');
+function calcFinalTotal(amount, isMember) {
+    if (typeof amount !== 'number' || amount < 1) return 'invalid input';
+
+    let discount15 = 0.15 * amount;
+    let discount5 = 0.5 * amount;
+
+    if (isMember && amount >= 1000) {
+        return console.log('15% discount, final amount: ' + (amount - discount15));
+    } else if (isMember || amount >= 500) {
+        return console.log('5% discount, final amount: ' + (amount - discount5));
+    } else {
+        return console.log('0% discount, final amount: ' + amount);
+    }
+}
+calcFinalTotal(270, true);
