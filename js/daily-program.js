@@ -772,3 +772,17 @@ function countWords(sentence) {
     return count;
 }
 console.log(countWords('hello world world hello hello world hello world world'));
+
+// 3.
+console.log('\n3. Clean Price List (filter, map, Number.isFinite)');
+const rawPrices = [120, "45", -10, NaN, 300, null, 80];
+
+function normalizePrices(list) {
+    if (!Array.isArray(list)) return 'invalid array';
+
+    let clear = list.filter(i => typeof i === 'number' && Number.isFinite && i > 0);
+    let tax10 = clear.map(i => 0.10 * i - i);
+
+    return tax10;
+}
+console.log(normalizePrices(rawPrices));
