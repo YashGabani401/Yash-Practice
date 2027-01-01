@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listing Practice</title>
+
+    <!-- ===== bootstrap ===== -->
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/css/bootstrap.min.css">
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            text-transform: capitalize;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail {
+            height: 200px;
+            width: 200px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="py-5">
+            <div class="container">
+                <h1 class="mb-3">products list</h1>
+                <div class="text-center">
+                    <p id="loader" class="d-none">loading...</p>
+                    <p id="noItemFound" class="d-none">no items found</p>
+                    <p id="errMsg"></p>
+                </div>
+                <div id="display-product" class="row g-3"></div>
+            </div>
+        </section>
+    </main>
+    <script>
+        let limit = 12;
+        let loaderEle = document.getElementById('loader');
+        let noItemFoundEle = document.getElementById('noItemFound');
+        let errMsgEle = document.getElementById('errMsg');
+        
+        async function getProducts(limit = 12) {
+            let data = null;
+            let hasError = false;
+            
+            loaderEle.classList.remove('d-none');
+            errMsgEle.innerText = '';
+            try {
+                let res = await fetch(`https://dummyjson.com/products?limit=${limit}`);
+                if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
+                
+                data = await res.json();
+                showProducts(data);
+            } catch(err) {
+                hasError = true;
+                console.log(err);
+                errMsgEle.innerText = err.message || 'Something went wrong while fetching products';
+            } finally {
+                console.log('request finished');
+                loaderEle.classList.add('d-none');
+                if (!data?.products?.length && !hasError) {
+                    noItemFoundEle.classList.remove('d-none');
+                } else {
+                    noItemFoundEle.classList.add('d-none');
+                }
+            }
+        };
+
+        function showProducts(data) {
+            let html = '';
+            
+            data.products.forEach(product => {
+                html += `<div class="col-3">
+                        <div class="card shadow-sm px-3 py-2 h-100">
+                            <div class="thumbnail">
+                                <img src="${product.thumbnail}" alt="${product.title}">
+                            </div>
+                            <h2 class="h6">${product.title}</h2>
+                            <p>${product.price}</p>
+                            <p class="mt-auto">${product.description}</p>
+                        </div>
+                    </div>`
+            });
+
+            document.getElementById('display-product').innerHTML = html;
+        };
+
+        window.addEventListener('load', () => getProducts(limit));
+    </script>
+</body>
+</html>
