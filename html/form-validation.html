@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+
+    <!-- ===== bootstrap ===== -->
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/css/bootstrap.min.css">
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        body {
+            text-transform: capitalize;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="py-5">
+            <div class="container">
+                <h1 class="mb-3">Form Validation</h1>
+
+                <div class="col-5">
+                    <div class="card shadow-sm bg-dark text-white p-3">
+                        <form id="userForm">
+                            <div class="formGroup mb-3">
+                                <label for="name" class="form-label">name</label>
+                                <input type="text" class="form-control" name="name" id="name">
+                            </div>
+        
+                            <div class="formGroup mb-3">
+                                <label for="email" class="form-label">email</label>
+                                <input type="email" class="form-control" name="email" id="email" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}">
+                            </div>
+        
+                            <div class="formGroup mb-3">
+                                <label for="age" class="form-label">age</label>
+                                <input type="number" class="form-control" name="age" id="age">
+                            </div>
+        
+                            <button type="submit" class="btn btn-primary w-100">Submit</button>
+                        </form>
+                    </div>
+                </div>
+        </section>
+    </main>
+    <script>    
+        let userFormEle = document.getElementById('userForm');
+        let formGroupEle = document.querySelectorAll('#userForm .formGroup');
+
+        let userData = [];
+
+        function storeUserData(e) {
+            e.preventDefault();
+
+            document.querySelectorAll('#userForm .errorMsg').forEach(ele => ele.remove());
+
+            let data = Object.fromEntries(new FormData(userFormEle));
+            if (!isFormValid(data)) return showErrorUi(data);
+
+            userData.push(data);
+            console.log(userData);
+            userFormEle.reset();
+        }
+
+        function isFormValid(data) {
+            let isValid = true;
+            if (Object.values(data).some(val => val.trim() === '')) {
+                isValid = false;
+            }
+
+            return isValid; 
+        }
+
+        function showErrorUi(data) {
+            formGroupEle.forEach(group => {
+                let fieldName = group.querySelector('input').name;
+
+                if (data[fieldName] === '') {
+                    group.insertAdjacentHTML('afterend', `<p class="errorMsg" style="color: red">${fieldName} is required</p>`)
+                }
+            })
+        }
+
+        userFormEle.addEventListener('submit', (e) => storeUserData(e))
+    </script>
+</body>
+</html>
