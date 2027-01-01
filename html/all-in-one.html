@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All In One</title>
+    <!-- ===== bootstrap ===== -->
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/css/bootstrap.min.css">
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- ===== main title ===== -->
+        <h1 class="text-center my-3">All In One</h1>
+        <!-- ===== form ===== -->
+        <section class="py-3 text-capitalize">
+            <div class="container">
+                <div class="col-5">
+                    <div class="card shadow-sm bg-dark text-white p-3">
+                        <form id="userForm">
+                            <h2 class="mb-3 text-center">validation form</h2>
+                            <div class="form-group mb-3">
+                                <input class="form-control" type="text" name="name" id="name" placeholder="Enter Your Name">
+                            </div>
+                            <div class="form-group mb-3">
+                                <input class="form-control" type="text" name="email" id="email" placeholder="Enter Your Email">
+                            </div>
+                            <div class="form-group mb-3">
+                                <input class="form-control" type="text" name="age" id="age" placeholder="Enter Your age">
+                            </div>
+    
+                            <button class="btn btn-primary w-100" type="submit">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let userFormEle = document.getElementById('userForm');
+        let formGroupEle = document.querySelectorAll('.form-group [name]');
+        
+        const rules = {
+            name: {
+                required: {
+                    value: true,
+                    message: 'name is required'
+                },
+                minLength: {
+                    value: 2,
+                    get message() {
+                        return `name must be atleast ${this.value} characters long`;
+                    }
+                },
+                maxLength: {
+                    value: 70,
+                    get message() {
+                        return `name should be not more than ${this.value} characters long`;
+                    }
+                }
+            },
+            email: {
+                required: {
+                    value: true,
+                    message: 'email is required'
+                },
+                pattern: {
+                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: 'enter a valid email address'
+                }
+            },
+            age: {
+                required: {
+                    value: true,
+                    message: 'age is required'
+                },
+                min: {
+                    value: 0,
+                    get message() {
+                        return `age must be atleast ${this.value}`;
+                    }
+                },
+                max: {
+                    value: 100,
+                    get message() {
+                        return `age should be not more than ${this.value}`;
+                    }
+                }
+            }
+        }
+
+        function storeFormData(e) {
+            e.preventDefault();
+
+            const userFormData = Object.fromEntries(new FormData(userFormEle));
+            let isValid = validateForm();
+            if (!isValid) return;
+            
+            userFormEle.reset();
+        }
+        userFormEle.addEventListener('submit', (e) => storeFormData(e));
+
+        function validateForm() {
+            document.querySelectorAll('.form-group .feedback').forEach(ele => ele.remove());
+            let isFormValid = true;
+            
+            formGroupEle.forEach(field => {
+                const {success, message} = validateField(field);
+                if (!success) isFormValid = false;
+
+                handleFieldUi(field, {success, message});
+            });
+
+            return isFormValid;
+        }
+
+        function validateField(field) {
+            let fieldName = field.name;
+            let fieldValue = field.value.trim();
+            let rule = rules[fieldName];
+
+            if (!fieldName || !rule) return;
+
+            if (rule.required.value && fieldValue === '') return {success: false, message: rule.required.message};
+            
+            return {success: true, message: 'success'};
+        }
+
+        function handleFieldUi(field, {success, message}) {
+            if (success) return;
+            let feedback = `<span class="feedback" style="color: ${!success ? 'red' : 'green'}">${message}</span>`;
+
+            field.closest('.form-group').insertAdjacentHTML('beforeend', feedback);
+        }
+    </script>
+</body>
+</html>
