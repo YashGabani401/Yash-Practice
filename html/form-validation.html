@@ -112,7 +112,7 @@
             userData.push(data);
             console.log(userData);
             userFormEle.reset();
-        }
+        };
 
         function validateForm(data) {
             let isFormValid = true;
@@ -125,7 +125,7 @@
             })
 
             return isFormValid;
-        }
+        };
 
         function validateField(field) {
             let name = field.getAttribute('name');
@@ -142,7 +142,7 @@
             if (rule.max && Number(value) > rule.max.value) return {success: false, message: rule.max.message};
 
             return {success: true, message: "success"};
-        }
+        };
 
         function handleFieldUi(field, {success, message}) {
             if (success) return;
@@ -150,9 +150,9 @@
             let feedback = `<p class="feedback" style="color: red">${message}</p>`;
             
             formGroupEle.insertAdjacentHTML('beforeend', feedback);
-        }
+        };
 
-        userFormEle.addEventListener('submit', (e) => storeUserData(e))
+        userFormEle.addEventListener('submit', (e) => storeUserData(e));
     </script>
 </body>
 </html>
