@@ -35,7 +35,7 @@
         
                             <div class="formGroup mb-3">
                                 <label for="email" class="form-label">email</label>
-                                <input type="email" class="form-control" name="email" id="email" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}">
+                                <input type="email" class="form-control" name="email" id="email">
                             </div>
         
                             <div class="formGroup mb-3">
@@ -51,40 +51,105 @@
     </main>
     <script>    
         let userFormEle = document.getElementById('userForm');
-        let formGroupEle = document.querySelectorAll('#userForm .formGroup');
+        let formFieldsEle = document.querySelectorAll('#userForm .formGroup [name]');
 
-        let userData = [];
+        const userData = [];
+
+        const rules = {
+            name: {
+                required: {
+                    value: true,
+                    message: "Name is required"
+                },
+                minLength: {
+                    value: 2,
+                    message: "Name must have min 2 chars"
+                },
+                maxLength: {
+                    value: 70,
+                    message: "Name must have max 70 chars"
+                }
+            },
+            email: {
+                required: {
+                    value: true,
+                    message: "Email is required"
+                },
+                pattern: {
+                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: "Please enter a valid email address"
+                }
+            },
+            age: {
+                required: {
+                    value: true,
+                    message: "Age is required"
+                },
+                min: {
+                    value: 0,
+                    get message() {
+                        return `Min age must be atleast ${this.value}`;
+                    }
+                },
+                max: {
+                    value: 100,
+                    get message() {
+                        return `Max age must be atleast ${this.value}`;
+                    }
+                }
+            }
+        };
 
         function storeUserData(e) {
             e.preventDefault();
 
-            document.querySelectorAll('#userForm .errorMsg').forEach(ele => ele.remove());
+            document.querySelectorAll('#userForm .feedback').forEach(ele => ele.remove());
 
             let data = Object.fromEntries(new FormData(userFormEle));
-            if (!isFormValid(data)) return showErrorUi(data);
+            let isValid = validateForm();
+            if (!isValid) return
 
             userData.push(data);
             console.log(userData);
             userFormEle.reset();
         }
 
-        function isFormValid(data) {
-            let isValid = true;
-            if (Object.values(data).some(val => val.trim() === '')) {
-                isValid = false;
-            }
+        function validateForm(data) {
+            let isFormValid = true;
 
-            return isValid; 
+            formFieldsEle.forEach(field => {
+                const {success, message} = validateField(field);
+                if (!success) isFormValid = false;
+
+                handleFieldUi(field, {success, message});
+            })
+
+            return isFormValid;
         }
 
-        function showErrorUi(data) {
-            formGroupEle.forEach(group => {
-                let fieldName = group.querySelector('input').name;
+        function validateField(field) {
+            let name = field.getAttribute('name');
+            let value = field.value;
+            let rule = rules[name];
 
-                if (data[fieldName] === '') {
-                    group.insertAdjacentHTML('afterend', `<p class="errorMsg" style="color: red">${fieldName} is required</p>`)
-                }
-            })
+            if (!name || !rule) return;
+
+            if (rule.required.value && value === '') return {success: false, message: rule.required.message};
+            if (rule.minLength && value.length < rule.minLength.value) return {success: false, message: rule.minLength.message};
+            if (rule.maxLength && value.length > rule.maxLength.value) return {success: false, message: rule.maxLength.message};
+            if (rule.pattern && !rule.pattern.value.test(value)) return {success: false, message: rule.pattern.message};
+            if (rule.min && Number(value) < rule.min.value) return {success: false, message: rule.min.message};
+            if (rule.max && Number(value) > rule.max.value) return {success: false, message: rule.max.message};
+
+            return {success: true, message: "success"};
+        }
+
+        function handleFieldUi(field, {success, message}) {
+            if (success) return;
+            let formGroupEle = field.closest('.formGroup');
+            let feedback = `<p class="feedback" style="color: red">${message}</p>`;
+            
+            formGroupEle.insertAdjacentHTML('beforeend', feedback);
         }
 
         userFormEle.addEventListener('submit', (e) => storeUserData(e))
