@@ -18,21 +18,23 @@
     </style>
 </head>
 <body>
-    <form id="userForm" class="py-3">
+    <form id="userForm">
         <input type="text" name="userEditId" id="userEditId" hidden>
+
         <div class="formGroup">
             <input type="text" name="name" id="name" placeholder="Enter Your Name">
         </div>
         <div class="formGroup">
-            <input type="email" name="email" id="email" placeholder="Enter Your Name">
+            <input type="email" name="email" id="email" placeholder="Enter Your email">
         </div>
         <div class="formGroup">
-            <input type="number" name="age" id="age" placeholder="Enter Your Age">
+            <input type="number" name="age" id="age" placeholder="Enter Your age">
         </div>
-        <button type="submit">submit</button>
+        
+        <button type="submit">Submit</button>
     </form>
 
-    <table id="userTable" border='1' class="table table-dark table-striped table-hover table-bordered align-middle mb-0">
+    <table>
         <thead>
             <tr>
                 <th>name</th>
@@ -42,97 +44,75 @@
             </tr>
         </thead>
 
-        <tbody id="tableBody"></tbody>
+        <tbody id="tableBody">
+        </tbody>
     </table>
 
     <script>
-        let userData = [];
         let userFormEle = document.getElementById('userForm');
-        let formInputQuery = document.querySelectorAll('.formGroup [name]');
-        let formFeedbackQuery = document.querySelectorAll('.formGroup .feedback');
-
         let tableBodyEle = document.getElementById('tableBody');
+
+        let userData = [];
+
+        let inputQuery = document.querySelectorAll('#userForm .formGroup [name]');
 
         const rules = {
             name: {
                 required: {
                     value: true,
-                    message: "Name is required"
-                },
-                minLength: {
-                    value: 2,
-                    message: "Name must have min 2 chars"
-                },
-                maxLength: {
-                    value: 70,
-                    message: "Name must have max 70 chars"
+                    message: 'name is required'
                 }
             },
             email: {
                 required: {
                     value: true,
-                    message: "Email is required"
-                },
-                pattern: {
-                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: "Please enter a valid email address"
+                    message: 'email is required'
                 }
             },
             age: {
                 required: {
                     value: true,
-                    message: "Age is required"
-                },
-                min: {
-                    value: 0,
-                    get message() {
-                        return `Min age must be atleast ${this.value}`;
-                    }
-                },
-                max: {
-                    value: 100,
-                    get message() {
-                        return `Max age must be atleast ${this.value}`;
-                    }
+                    message: 'age is required'
                 }
             }
-        };
-        
+        }
+
         function storeData(e) {
             e.preventDefault();
 
             document.querySelectorAll('#userForm .feedback').forEach(ele => ele.remove());
             const data = Object.fromEntries(new FormData(userFormEle));
 
-            let isValid = validateForm();
-            if (!isValid) return;
-            
             if (data?.userEditId) {
                 let userEditId = data.userEditId;
                 delete data.userEditId;
 
-                userData = userData.map(i => i.id === userEditId ? {...i, ...data, updatedAt: new Date().toLocaleString()} : i); 
+                userData = userData.map(i => i.id === userEditId ? {...i, ...data, updatedAt: new Date().toLocaleString()} : i);
+                
             } else {
                 const payload = {
                     ...data,
                     id: crypto.randomUUID(),
                     createdAt: new Date().toLocaleString()
                 }
+
                 userData.push(payload);
             }
-            userFormEle.reset();
+
+            let isValid = validateForm();
+            if (!isValid) return;
             showUserData(userData);
+            userFormEle.reset();
         }
         userFormEle.addEventListener('submit', (e) => storeData(e));
 
         function validateForm() {
             let isFormValid = true;
-            
-            formInputQuery.forEach(field => {
+
+            inputQuery.forEach(field => {
                 const {success, message} = validateField(field);
                 if (!success) isFormValid = false;
-
-                handleFieldUi(field, {success, message});
+                handleFieldUi(field, {success,message});
             })
 
             return isFormValid;
@@ -144,30 +124,32 @@
             let rule = rules[fieldName];
 
             if (!fieldName || !rule) return;
-            if (rule.required.value && fieldValue === '') return {success: false, message: rule.required.message};
-            
-            return {success: true, message: 'success'};
+
+            if (rule.required.value && fieldValue === '') return {success:false, message:rule.required.message};
+
+            return {success:true, message:'success'};
         }
 
-        function handleFieldUi(field, {success, message}) {
-            if (success) return;
-            let feedback = `<span class="feedback" style="color: ${success} ? 'green' : 'red'">${message}</span>`;
-
-            field.closest('.formGroup').insertAdjacentHTML('beforeend', feedback);
+        function handleFieldUi(field, {success,message}) {
+            let feedback = `<span class="feedback" style="color: ${success ? 'green' : 'red'}">${message}</span>`
+            
+             field.closest('.formGroup').insertAdjacentHTML('beforeend', feedback);
         }
 
         function showUserData(userData) {
             html = '';
 
-            userData.forEach(user => 
+            userData.forEach(user => {
                 html += `<tr>
                 <td>${user.name}</td>
                 <td>${user.email}</td>
                 <td>${user.age}</td>
-                <td><button type="button" onclick="editUser('${user.id}')">Edit</button>
-                    <button type="button" onclick="deleteUser('${user.id}')">Delete</button></td>
-                </tr>`
-            )
+                <td>
+                    <button type="button" onclick="editUser('${user.id}')">Edit</button>
+                    <button type="button" onclick="deleteUser('${user.id}')">Delete</button>
+                </td>
+            </tr>`
+            });
 
             tableBodyEle.innerHTML = html;
         }
@@ -175,14 +157,14 @@
         function editUser(id) {
             let user = userData.find(i => i.id === id);
 
-            userFormEle.elements['userEditId'].value = user.id;
             userFormEle.elements['name'].value = user.name;
             userFormEle.elements['email'].value = user.email;
             userFormEle.elements['age'].value = user.age;
+            userFormEle.elements['userEditId'].value = user.id;
         }
-        
+
         function deleteUser(id) {
-            let userIndex = userData.findIndex(i => i.id === id)
+            let userIndex = userData.findIndex(i => i.id === id);
 
             userData.splice(userIndex, 1);
             showUserData(userData);
