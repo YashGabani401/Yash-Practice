@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- ===== bootstrap ===== -->
+    <link rel="stylesheet" href="./assets/plugins/bootstrap/css/bootstrap.min.css">
+
+    <!-- ===== font-awesome ===== -->
+    <link rel="stylesheet" href="./assets/plugins/fontawesome/css/all.min.css">
+
+    <!-- ===== wow ===== -->
+    <link rel="stylesheet" href="./assets/plugins/wow/css/animate.min.css">
+
+    <!-- ===== css ===== -->
+    <style>
+        * {
+           box-sizing: border-box;
+           margin: 0;
+           padding: 0;
+        }
+
+        li {
+            list-style-type: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="bg-dark text-white text-capitalize py-1">
+            <ul>
+                <li class="fw-bold">expense tracker</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== expense tracker system ===== -->
+        <section class="py-3">
+            <div class="container">
+                <div class="d-flex justify-content-center gap-5">
+                    <div class="col-6">
+                        <div class="card shadow-sm text-capitalize p-3 bg-dark text-white">
+                            <h1>expense tracker</h1>
+                            <form id="expenseForm">
+                                <input type="text" name="userEditId" id="userEditId" hidden>
+                                <div class="formGroup">
+                                    <label for="title">title</label>
+                                    <input class="form-control" type="text" name="title" id="title">
+                                </div>
+                    
+                                <div class="formGroup">
+                                    <label for="amount">amount</label>
+                                    <input class="form-control" type="number" name="amount" id="amount">
+                                </div>
+                    
+                                <div class="formGroup">
+                                    <label for="category">category</label><br>
+                                    <select class="form-select" name="category" id="category">
+                                        <option value="select">select</option>
+                                        <option value="food">food</option>
+                                        <option value="travel">travel</option>
+                                        <option value="shopping">shopping</option>
+                                        <option value="other">other</option>
+                                    </select>
+                                </div>
+                    
+                                <div class="formGroup">
+                                    <label for="date">date</label>
+                                    <input class="form-control" type="date" name="date" id="date">
+                                </div>
+                    
+                                <div class="formGroup">
+                                    <label for="note">note</label>
+                                    <input class="form-control" type="text" name="note" id="note">
+                                </div>
+                    
+                                <button type="submit" class="btn btn-primary text-capitalize mt-3">add</button>
+                            </form>
+                        </div>
+                    </div>
+            
+                    <!-- ==== expense data records ===== -->
+                    <div class="col-6">
+                        <div class="card shadow-sm bg-dark text-white">
+                            <table class="table table-dark table-striped table-bordered table-hover align-middle text-center m-0">
+                                <thead class="text-uppercase">
+                                    <tr>
+                                        <th>title</th>
+                                        <th>amount</th>
+                                        <th>category</th>
+                                        <th>date</th>
+                                        <th>note</th>
+                                        <th>action</th>
+                                    </tr>
+                                </thead>
+                                
+                                <tbody id="tableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./assets/plugins/wow/js/wow.min.js"></script>
+    <script>
+        let expenseFormEle = document.getElementById('expenseForm');
+        let tableBodyEle = document.getElementById('tableBody');
+        let inputQuery = document.querySelectorAll('#expenseForm .formGroup [name]');
+        
+        const rules = {
+            title: {
+                required: {
+                    value: true,
+                    message: 'title is required'
+                },
+                minLength: {
+                    value: 3,
+                    message: 'title must be atleast 3 characters long'
+                },
+                maxLength: {
+                    value: 30,
+                    message: 'title should be not more than 30 characters'
+                }
+            },
+            amount: {
+                required: {
+                    value: true,
+                    message: 'amount is required'
+                },
+                min: {
+                    value: 1,
+                    message: 'amount must be atleast 1'
+                },
+                max: {
+                    value: 100000,
+                    message: 'amount should be not more than 100000'
+                }
+            },
+            category: {
+                required: {
+                    value: true,
+                    message: 'category is required'
+                }
+            },
+            date: {
+                required: {
+                    value: true,
+                    message: 'date is required'
+                }
+            },
+            note: {
+                required: {
+                    value: true,
+                    message: 'note is required'
+                }
+            }
+        }
+
+        let userData = JSON.parse(localStorage.getItem('_userData')) || [];
+        showExpenseData(userData);
+
+        function storeExpenseData(e) {
+            e.preventDefault();
+
+            let isValid = validateForm();
+            if (!isValid) return;
+
+            const data = Object.fromEntries(new FormData(expenseFormEle));
+            
+            if (data?.userEditId) {
+                let userEditId = data.userEditId;
+                delete data.userEditId;
+
+                userData = userData.map(i => i.id === userEditId ? {...i, ...data, updatedAt: new Date().toLocaleString()} : i);
+            } else {    
+                userData.push({
+                    ...data,
+                    id: crypto.randomUUID(),
+                    createdAt: new Date().toLocaleString()
+                });
+            }
+
+            expenseFormEle.reset();
+            localStorage.setItem('_userData', JSON.stringify(userData));
+            showExpenseData(userData);
+        }
+        expenseFormEle.addEventListener('submit', (e) => storeExpenseData(e));
+
+        function validateForm() {
+            let isFormValid = true;
+
+            inputQuery.forEach(field => {
+                const {success, message} = validateField(field);
+                if (!success) isFormValid = false;
+                handleFieldUi(field, {success, message});
+            })
+
+            return isFormValid;
+        }
+
+        function validateField(field) {
+            let fieldName = field.name;
+            let fieldValue = field.value.trim();
+            let rule = rules[fieldName];
+            
+            if (!fieldName || !rule) return;
+
+            if (rule.required.value && fieldValue === '') return {success:false, message: rule.required.message};
+            if (rule.minLength && fieldValue.length < rule.minLength.value) return {success:false, message: rule.minLength.message};
+            if (rule.maxLength && fieldValue.length > rule.maxLength.value) return {success:false, message: rule.maxLength.message};
+            if (rule.min && Number(fieldValue) < rule.min.value) return {success:false, message: rule.min.message};
+            if (rule.max && Number(fieldValue) > rule.max.value) return {success:false, message: rule.max.message};
+
+            return {success:true, message:'success'};
+        }
+
+        function handleFieldUi(field, {success,message}) {
+            document.querySelectorAll('#expenseForm .formGroup .feedback').forEach(ele => ele.remove());
+            let feedback = `<span class="feedback" style="color: ${success ? 'green' : 'red'}">${message}</span>`;
+
+            field.closest('.formGroup').insertAdjacentHTML('beforeend', feedback);
+        }
+
+        inputQuery.forEach(field => {
+            let expectedEvent = field.tagName === 'SELECT' ? 'change' : 'keyup';
+            
+            field.addEventListener(expectedEvent, (e) => {
+                const {success, message} = validateField(field);
+                if (!success) isFormValid = false;
+                handleFieldUi(field, {success, message})
+            })
+        })
+
+        function showExpenseData(userData) {
+            if (userData.length === 0) {
+                tableBodyEle.innerHTML = `<tr>
+                    <td colspan='6' class="text-center">no records found</td>
+                    </tr>`
+                return;
+            }
+
+            let html = '';
+
+            userData.forEach(user => {
+                html += `<tr>
+                    <td>${user.title}</td>
+                    <td>${user.amount}</td>
+                    <td>${user.category || ''}</td>
+                    <td>${user.date || ''}</td>
+                    <td>${user.note}</td>
+                    <td>
+                        <button type="button" class="btn btn-primary text-capitalize" onclick="editUser('${user.id}')">edit</button>
+                        <button type="button" class="btn btn-primary text-capitalize" onclick="deleteUser('${user.id}')">delete</button>
+                    </td>
+                </tr>`
+            });
+
+            tableBodyEle.innerHTML = html;
+        }
+
+        function editUser(id) {
+            let user = userData.find(i => i.id === id);
+
+            expenseFormEle.elements['userEditId'].value = user.id;
+            expenseFormEle.elements['title'].value = user.title;
+            expenseFormEle.elements['amount'].value = user.amount;
+            expenseFormEle.elements['date'].value = user.date;
+            expenseFormEle.elements['note'].value = user.note;
+        }
+
+        function deleteUser(id) {
+            let userIndex = userData.findIndex(i => i.id === id);
+
+            window.confirm();
+            userData.splice(userIndex, 1);
+            localStorage.setItem('_userData', JSON.stringify(userData));
+            showExpenseData(userData);
+        }
+
+        // ===== wow animation =====
+        document.addEventListener("DOMContentLoaded", function() {
+          // A. Run WOW Animations
+          try {
+            new WOW({ boxClass: 'wow', animateClass: 'animate__animated', offset: 60 }).init();
+          } catch(e) { console.error("WOW failed:", e); }
+        });
+    </script>
+</body>
+</html>
