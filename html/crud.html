@@ -80,7 +80,7 @@
         function manageUserForm(e, userFormEle) {
             e.preventDefault();
 
-            // ===== store form data =====
+            // ===== store   form data =====
             let data = Object.fromEntries(new FormData(userFormEle).entries());
 
             if (data?.editId) {

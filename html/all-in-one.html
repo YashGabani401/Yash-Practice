@@ -19,6 +19,7 @@
 </head>
 <body>
     <form id="userForm" class="py-3">
+        <input type="text" name="userEditId" id="userEditId" hidden>
         <div class="formGroup">
             <input type="text" name="name" id="name" placeholder="Enter Your Name">
         </div>
@@ -37,15 +38,15 @@
                 <th>name</th>
                 <th>email</th>
                 <th>age</th>
+                <th>action</th>
             </tr>
         </thead>
 
-        <tbody id="tableBody">
-        </tbody>
+        <tbody id="tableBody"></tbody>
     </table>
 
     <script>
-        const userData = [];
+        let userData = [];
         let userFormEle = document.getElementById('userForm');
         let formInputQuery = document.querySelectorAll('.formGroup [name]');
         let formFeedbackQuery = document.querySelectorAll('.formGroup .feedback');
@@ -106,8 +107,20 @@
             let isValid = validateForm();
             if (!isValid) return;
             
+            if (data?.userEditId) {
+                let userEditId = data.userEditId;
+                delete data.userEditId;
+
+                userData = userData.map(i => i.id === userEditId ? {...i, ...data, updatedAt: new Date().toLocaleString()} : i); 
+            } else {
+                const payload = {
+                    ...data,
+                    id: crypto.randomUUID(),
+                    createdAt: new Date().toLocaleString()
+                }
+                userData.push(payload);
+            }
             userFormEle.reset();
-            userData.push(data);
             showUserData(userData);
         }
         userFormEle.addEventListener('submit', (e) => storeData(e));
@@ -151,10 +164,28 @@
                 <td>${user.name}</td>
                 <td>${user.email}</td>
                 <td>${user.age}</td>
-            </tr>`
+                <td><button type="button" onclick="editUser('${user.id}')">Edit</button>
+                    <button type="button" onclick="deleteUser('${user.id}')">Delete</button></td>
+                </tr>`
             )
 
             tableBodyEle.innerHTML = html;
+        }
+
+        function editUser(id) {
+            let user = userData.find(i => i.id === id);
+
+            userFormEle.elements['userEditId'].value = user.id;
+            userFormEle.elements['name'].value = user.name;
+            userFormEle.elements['email'].value = user.email;
+            userFormEle.elements['age'].value = user.age;
+        }
+        
+        function deleteUser(id) {
+            let userIndex = userData.findIndex(i => i.id === id)
+
+            userData.splice(userIndex, 1);
+            showUserData(userData);
         }
     </script>
 </body>
